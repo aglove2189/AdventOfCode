@@ -1,38 +1,37 @@
-import os
-import urllib.request
 import argparse
+import os
 
-AOC_SESSION = os.environ["AOC_SESSION"]
+from aoc import puzzle_date, request
 
 
-def get_data(year, day):
+def get_data(year=None, day=None):
     """
-    Get data for day (1-25) and year (>= 2015)
+    Get data for day (1-25) and year (>= 2015), defaulting to today in December.
     User's session cookie is needed (puzzle inputs differ by user)
     """
-    url = f"https://adventofcode.com/{year}/day/{day}/input"
-
+    year, day = puzzle_date(year, day)
     fn = f"{year}/day{day:02}.txt"
     fp = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data", fn))
     if os.path.exists(fp):
-        data = open(fp, "r").read()
+        with open(fp) as f:
+            data = f.read()
     else:
-        req = urllib.request.Request(url)
-        req.add_header("Cookie", f"session={AOC_SESSION}")
-
-        with urllib.request.urlopen(req) as response:
-            data = response.read().decode("utf8")
-
+        data = request(f"{year}/day/{day}/input")
         os.makedirs(os.path.dirname(fp), exist_ok=True)
-        open(fp, "w").write(data)
+        with open(fp, "w") as f:
+            f.write(data)
 
     return data.rstrip("\r\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Get data for Advent of Code.")
-    parser.add_argument("year", type=int, help="The year of the puzzle.")
-    parser.add_argument("day", type=int, help="The day of the puzzle.")
+    parser.add_argument(
+        "year", type=int, nargs="?", help="The year of the puzzle (default: today)."
+    )
+    parser.add_argument(
+        "day", type=int, nargs="?", help="The day of the puzzle (default: today)."
+    )
     args = parser.parse_args()
 
     get_data(args.year, args.day)
