@@ -91,7 +91,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("year", type=int, nargs="?")
     p.add_argument("day", type=int, nargs="?")
-    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("-d", "--dry-run", action="store_true")
     args = p.parse_args()
     run(*puzzle_date(args.year, args.day), args.dry_run)
 
