@@ -5,7 +5,7 @@ description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
     "networkx>=3.6",
-    "requests>=2.32.3",
+    "requests>=2.33.0",
     "shapely>=2.1.2",
     "z3-solver>=4.15.4.0",
 ]
